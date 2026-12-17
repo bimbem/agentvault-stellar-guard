@@ -81,3 +81,7 @@ agent key ──signs──▶ SEP-41 transfer(vault → payee)
 
 ## License
 MIT
+
+## Demo video
+
+[`videos/agentvault-demo.mp4`](videos/agentvault-demo.mp4) — about 1 minute, plain English, recorded from the live page (1080p, Gemini text-to-speech voice).

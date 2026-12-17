@@ -38,13 +38,13 @@
       "narration": "Too big, the wrong person, over the budget, a strange price, an old price, or a freeze from the owner. The contract refused every one of them.",
       "steps": [
         { "js": "window.__setHud('REFUSED', 'Every risky payment was refused by the contract', '#events tbody tr:nth-child(2)');", "wait": 1500 },
-        { "js": "window.scrollBy(0, 260); window.__setHud('REFUSED', 'Strange price? Old price? Frozen? Refused.', '#events tbody tr:nth-child(8)');", "wait": 1500 }
+        { "js": "window.scrollBy(0, 260); window.__setHud('REFUSED', 'Strange price? Old price? Frozen? Refused.', '#events tbody tr:nth-child(9)');", "wait": 1500 }
       ]
     },
     {
       "narration": "The owner can freeze the agent with one transaction. AgentVault. Let your agents spend, safely.",
       "steps": [
-        { "js": "window.__setHud('AGENTVAULT', 'Let your agents spend, safely', '#events tbody tr:nth-child(9)');", "wait": 2200 }
+        { "js": "window.__setHud('AGENTVAULT', 'Let your agents spend, safely', '#events tbody tr:nth-child(10)');", "wait": 2200 }
       ]
     }
   ]
