@@ -1,0 +1,21 @@
+{
+  "name": "agentvault-stellar-guard",
+  "version": "1.0.0",
+  "private": false,
+  "license": "MIT",
+  "type": "module",
+  "description": "AgentVault: a Soroban account that lets an AI agent spend money only inside rules its owner sets, including a live Reflector oracle check.",
+  "scripts": {
+    "test": "cargo test",
+    "build:contract": "stellar contract build",
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "demo": "npm --prefix demo install && node demo/demo.mjs"
+  },
+  "dependencies": {
+    "@stellar/stellar-sdk": "^14.0.0"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}

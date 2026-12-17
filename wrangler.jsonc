@@ -1,0 +1,14 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "agentvault-stellar-guard",
+  "main": "src/worker.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": { "directory": "./public" },
+  "vars": {
+    "RPC_URL": "https://soroban-testnet.stellar.org",
+    "VAULT": "CB4XMJIOINTSVZTEZ4Q3SEFVTNJ3EGX5XWHIUNU7R7C6H3FHKEXHTBQP",
+    "OWNER": "GAAUWWH4DYLCOMKPZYPKAEPJHWNCNEV3ZVB4W664MW72NF7VJYJAJILX",
+    "XLM_SAC": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC"
+  }
+}

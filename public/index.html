@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AgentVault — a spending leash for AI agents on Stellar</title>
+<style>
+  :root{--bg:#0b1020;--card:#141b34;--ink:#e8ecf8;--mute:#93a0c4;--ok:#3ddc97;--bad:#ff6b6b;--warn:#ffc857;--line:#243055}
+  *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+  main{max-width:960px;margin:0 auto;padding:24px 16px 64px}
+  h1{font-size:28px;margin:0 0 4px}h2{font-size:18px;margin:28px 0 10px}
+  p.lead{color:var(--mute);margin:0 0 18px}
+  .grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+  .k{color:var(--mute);font-size:13px}.v{font-size:22px;font-weight:600}
+  .bar{height:10px;background:#0b1230;border-radius:6px;overflow:hidden;margin-top:8px}.bar>i{display:block;height:100%;background:var(--ok)}
+  .pill{display:inline-block;padding:2px 10px;border-radius:99px;font-size:13px;font-weight:600}
+  .ALLOWED{background:#123b2b;color:var(--ok)}.BLOCKED{background:#432026;color:var(--bad)}
+  table{width:100%;border-collapse:collapse}td,th{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;font-size:14px;vertical-align:top}
+  a{color:#8fb4ff}code{font-size:12px;color:var(--mute);word-break:break-all}
+  .err{color:var(--warn)}
+</style>
+</head>
+<body>
+<main>
+  <h1>AgentVault</h1>
+  <p class="lead">An AI agent gets a wallet with a leash. It can only pay people you approved, never more than your limits, and only when the price feed looks sane. You can freeze it instantly with one owner transaction. This page is read-only and shows live data from Stellar Testnet.</p>
+
+  <div id="status" class="card k">Loading live data…</div>
+
+  <h2>Live vault</h2>
+  <div class="grid" id="live"></div>
+
+  <h2>What the agent tried, and what happened</h2>
+  <div class="card"><table id="events"><thead><tr><th>Attempt</th><th>Result</th><th>Why / proof</th></tr></thead><tbody></tbody></table>
+  <p class="k" id="note"></p></div>
+
+  <h2>How it works (plain English)</h2>
+  <div class="card">
+    <p>1. <b>You</b> create a vault and set the rules: max per payment, max per hour, who can be paid, and a price check.</p>
+    <p>2. <b>The agent</b> only holds a signing key for the vault, not your money or your account.</p>
+    <p>3. Before any payment is approved, the vault's own code (<code>__check_auth</code>) checks every rule on-chain. One failed check and the payment is refused.</p>
+    <p>4. The price check reads Reflector's live oracle. If the price is stale or jumps outside the band you set, payments stop.</p>
+  </div>
+</main>
+<script>
+const $ = (s) => document.querySelector(s);
+const xlm = (s) => (Number(s) / 1e7).toLocaleString(undefined, { maximumFractionDigits: 2 });
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+function card(k, v, extra = '') { return `<div class="card"><div class="k">${k}</div><div class="v">${v}</div>${extra}</div>`; }
+
+async function live() {
+  try {
+    const r = await fetch('/api/state'); const s = await r.json();
+    if (!r.ok) throw new Error(s.error || r.status);
+    const p = s.policy, sp = s.spend, g = p.oracle_guard && p.oracle_guard[0];
+    const pct = Math.min(100, Math.round((Number(sp.spent) / Number(p.window_budget)) * 100));
+    let html = '';
+    html += card('Vault balance', xlm(s.balanceStroops) + ' XLM');
+    html += card('Agent status', s.frozen ? '<span class="pill BLOCKED">FROZEN</span>' : '<span class="pill ALLOWED">ACTIVE</span>');
+    html += card('Max per payment', xlm(p.per_payment_cap) + ' XLM');
+    html += card('Spent this window', `${xlm(sp.spent)} / ${xlm(p.window_budget)} XLM`, `<div class="bar"><i style="width:${pct}%"></i></div><div class="k">resets ${Math.round(Number(p.window_secs) / 60)} min after the window starts</div>`);
+    if (g && s.oracle) {
+      const o = s.oracle, dev = o.deviationBps / 100;
+      const okBand = Math.abs(o.deviationBps) <= g.max_deviation_bps, fresh = o.ageSecs <= Number(g.max_age_secs);
+      html += card('Reflector XLM price', '$' + (Number(o.price) / 1e14).toFixed(4),
+        `<div class="k">${dev.toFixed(2)}% vs your reference · band ±${g.max_deviation_bps / 100}% · ${okBand ? '<span class="pill ALLOWED">in band</span>' : '<span class="pill BLOCKED">out of band</span>'}</div>
+         <div class="k">reading ${o.ageSecs}s old · limit ${g.max_age_secs}s · ${fresh ? '<span class="pill ALLOWED">fresh</span>' : '<span class="pill BLOCKED">stale</span>'}</div>`);
+    } else html += card('Price check', 'off');
+    $('#live').innerHTML = html;
+    $('#status').innerHTML = `Connected to Stellar Testnet · vault <a href="https://lab.stellar.org/r/testnet/contract/${s.vault}" target="_blank" rel="noopener"><code>${s.vault}</code></a> · updated ${new Date(s.at).toLocaleTimeString()}`;
+  } catch (e) {
+    $('#status').innerHTML = `<span class="err">Live data unavailable (${esc(e.message)}). The evidence below is still real and linked to Testnet.</span>`;
+  }
+}
+
+async function evidence() {
+  const e = await (await fetch('/evidence.json')).json();
+  $('#events tbody').innerHTML = e.events.map((x) => `<tr><td>${esc(x.case)}</td>
+    <td><span class="pill ${x.result}">${x.result}</span></td>
+    <td>${x.tx ? `<a href="https://stellar.expert/explorer/testnet/tx/${x.tx}" target="_blank" rel="noopener">view transaction</a>` : esc(x.reason)}</td></tr>`).join('');
+  $('#note').textContent = e.note;
+}
+live(); evidence(); setInterval(live, 30000);
+</script>
+</body>
+</html>
