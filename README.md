@@ -32,12 +32,12 @@ it relies on looks wrong.
 ## What is real vs. what is mocked / limited (please read)
 
 - **Real, on-chain:** deployment, policy, three agent-signed payments (allowed), blocked payments
-  for cap / allowlist / budget, and oracle allowed / out-of-band / stale cases using Reflector's live feed.
+  for cap / allowlist / budget / frozen, and oracle allowed / out-of-band / stale cases using Reflector's live feed.
 - **Blocked cases have no tx hash:** they are rejected when the transaction is simulated (the
   contract's `__check_auth` runs in enforcing mode) and would be rejected on submit too.
 - **Oracle "out of band" and "stale" were produced by changing the owner's settings** (reference
   price set to ~half the live price; freshness limit set to 1 s). We cannot move Reflector's real price.
-- **Freeze/unfreeze** is covered by unit tests, not yet shown on-chain.
+- **Freeze/unfreeze** is shown on-chain (see `docs/evidence.md`, run 4).
 - The dashboard is **read-only**: it shows live policy, spend, balance, and the oracle check.
   Payments are made by `demo/demo.mjs`, which signs as the agent.
 - Testnet only. Not audited. Do not use with real funds.

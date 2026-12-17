@@ -53,8 +53,14 @@ because Reflector's real feed is fresh. The budget was raised temporarily so the
 were isolated from the budget case; the final policy was restored to
 cap 10 XLM / 25 XLM per hour / 5% band / 900 s.
 
+## Run 4 — freeze switch on-chain
+| Step | Result | Tx |
+| :-- | :-- | :-- |
+| Owner calls `freeze` | OK | [`63cce54e…`](https://stellar.expert/explorer/testnet/tx/63cce54e840329619d9764350f6dec9e2b3d9e816d739f119b521476a935f144) |
+| Agent tries to pay while frozen | BLOCKED `Frozen` (decoded from diagnostic events) | — |
+| Owner calls `unfreeze` | OK | [`444d4c18…`](https://stellar.expert/explorer/testnet/tx/444d4c18c91da91df811e49fc7150501ea9e9e06d174cf085136d0256ebc3966) |
+
 ## Limits of this evidence
 - "Blocked" cases are rejected at **simulation** (enforcing `__check_auth`), so they have no
   transaction hash; they would also be rejected at submission.
-- Freeze/unfreeze is covered by unit tests only, not on-chain yet.
 - The "no oracle reading" (`OracleMissing`) path is covered by a unit test only.

@@ -3,14 +3,55 @@
   "network": "testnet",
   "note": "Blocked cases are rejected at simulation (no tx hash). Oracle cases B and C changed the owner's reference price / freshness limit; Reflector's real price was not moved.",
   "events": [
-    { "case": "5 XLM, in policy", "result": "ALLOWED", "tx": "5963021be1db38bd65609db434b91dfc76fbd02815b12453c76815347d0e1cb7" },
-    { "case": "11 XLM, over the 10 XLM cap", "result": "BLOCKED", "reason": "OverPerPaymentCap" },
-    { "case": "Payee not on the allowlist", "result": "BLOCKED", "reason": "PayeeNotAllowed" },
-    { "case": "10 XLM, in policy", "result": "ALLOWED", "tx": "6b95bf7c1a28e2727aae7e45a840b1a6dc22429605603560c1c5ef761d544d84" },
-    { "case": "10 XLM, in policy", "result": "ALLOWED", "tx": "0d008352de30cd24aeb461efce6909ebfca02d07c92ed26fdab5888748902968" },
-    { "case": "1 XLM after 25 XLM spent this hour", "result": "BLOCKED", "reason": "OverWindowBudget" },
-    { "case": "Oracle on: live price inside 5% band", "result": "ALLOWED", "tx": "96503d4b0106795dc94acaf496729815fbdd41416c91adaea4d58a7705614f7b" },
-    { "case": "Oracle on: price far from expected (reference set to half)", "result": "BLOCKED", "reason": "OraclePriceOutOfBand" },
-    { "case": "Oracle on: price reading older than 1 second", "result": "BLOCKED", "reason": "OracleStale" }
+    {
+      "case": "5 XLM, in policy",
+      "result": "ALLOWED",
+      "tx": "5963021be1db38bd65609db434b91dfc76fbd02815b12453c76815347d0e1cb7"
+    },
+    {
+      "case": "11 XLM, over the 10 XLM cap",
+      "result": "BLOCKED",
+      "reason": "OverPerPaymentCap"
+    },
+    {
+      "case": "Payee not on the allowlist",
+      "result": "BLOCKED",
+      "reason": "PayeeNotAllowed"
+    },
+    {
+      "case": "10 XLM, in policy",
+      "result": "ALLOWED",
+      "tx": "6b95bf7c1a28e2727aae7e45a840b1a6dc22429605603560c1c5ef761d544d84"
+    },
+    {
+      "case": "10 XLM, in policy",
+      "result": "ALLOWED",
+      "tx": "0d008352de30cd24aeb461efce6909ebfca02d07c92ed26fdab5888748902968"
+    },
+    {
+      "case": "1 XLM after 25 XLM spent this hour",
+      "result": "BLOCKED",
+      "reason": "OverWindowBudget"
+    },
+    {
+      "case": "Oracle on: live price inside 5% band",
+      "result": "ALLOWED",
+      "tx": "96503d4b0106795dc94acaf496729815fbdd41416c91adaea4d58a7705614f7b"
+    },
+    {
+      "case": "Oracle on: price far from expected (reference set to half)",
+      "result": "BLOCKED",
+      "reason": "OraclePriceOutOfBand"
+    },
+    {
+      "case": "Oracle on: price reading older than 1 second",
+      "result": "BLOCKED",
+      "reason": "OracleStale"
+    },
+    {
+      "case": "Owner froze the agent, then it tried to pay",
+      "result": "BLOCKED",
+      "reason": "Frozen"
+    }
   ]
 }
