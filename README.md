@@ -27,7 +27,7 @@ it relies on looks wrong.
   ([contract view](https://lab.stellar.org/r/testnet/contract/CB4XMJIOINTSVZTEZ4Q3SEFVTNJ3EGX5XWHIUNU7R7C6H3FHKEXHTBQP))
 - Real Reflector oracle: `CCYOZJCOPG34LLQQ7N24YXBM7LL62R7ONMZ3G6WZAAYPB5OYKOMJRN63` (`Other("XLM")`)
 - Every transaction hash, allowed and blocked case: **[docs/evidence.md](docs/evidence.md)**
-- Read-only dashboard (Cloudflare Worker, no keys): see `wrangler.jsonc` / `public/index.html`
+- Live read-only dashboard (Cloudflare Worker, no keys): https://agentvault-stellar-guard.pinnaclefi-app.workers.dev
 
 ## What is real vs. what is mocked / limited (please read)
 
