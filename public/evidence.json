@@ -52,6 +52,11 @@
       "case": "Owner froze the agent, then it tried to pay",
       "result": "BLOCKED",
       "reason": "Frozen"
+    },
+    {
+      "case": "New hour: 1 XLM, in policy (budget window reset)",
+      "result": "ALLOWED",
+      "tx": "decca5d99911be896489ca0d3e719ec7af624871de8a7143c135dc714b6ac7d4"
     }
   ]
 }

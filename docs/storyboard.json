@@ -1,0 +1,51 @@
+{
+  "outputMp4": "/Users/bmbm/.gemini/antigravity/scratch/superteam-earn/hackathons/2026-12-stellar-orbit/agentvault-stellar-guard/videos/agentvault-demo.mp4",
+  "voice": "Aoede",
+  "url": "https://agentvault-stellar-guard.pinnaclefi-app.workers.dev/",
+  "scenes": [
+    {
+      "narration": "AI agents can now spend money all by themselves. That is powerful, and a little scary. One mistake, and the wallet could be empty.",
+      "steps": [
+        { "js": "window.scrollTo(0,0); window.__setHud('THE PROBLEM', 'An AI agent with a wallet can lose everything in one mistake', '#status');", "wait": 1500 }
+      ]
+    },
+    {
+      "narration": "AgentVault gives the agent a leash. You set the rules. The agent can only follow them, and the rules are enforced by the blockchain itself.",
+      "steps": [
+        { "js": "window.__setHud('THE IDEA', 'You set the rules. The blockchain enforces them.', '#live');", "wait": 1500 }
+      ]
+    },
+    {
+      "narration": "This page is live from the Stellar test network. The vault holds money. The agent may spend at most ten per payment, and twenty five per hour.",
+      "steps": [
+        { "js": "document.querySelector('#live').scrollIntoView({block:'center'}); window.__setHud('LIVE VAULT', 'Limits: 10 per payment, 25 per hour', '#live .card:nth-child(3)');", "wait": 1500 },
+        { "js": "window.__setHud('LIVE VAULT', 'Spending so far this hour', '#live .card:nth-child(4)');", "wait": 1500 }
+      ]
+    },
+    {
+      "narration": "There is also a price check. The vault asks a public price feed, and only pays when the price is fresh and looks normal.",
+      "steps": [
+        { "js": "window.__setHud('PRICE CHECK', 'Pays only if the price is fresh and normal', '#live .card:nth-child(5)');", "wait": 1800 }
+      ]
+    },
+    {
+      "narration": "Now, what the agent tried. Normal payments went through, and each one has a real transaction you can open and check.",
+      "steps": [
+        { "js": "document.querySelector('#events').scrollIntoView({block:'start'}); window.__setHud('WHAT HAPPENED', 'Good payments went through, with real receipts', '#events tbody tr:nth-child(1)');", "wait": 1800 }
+      ]
+    },
+    {
+      "narration": "Too big, the wrong person, over the budget, a strange price, an old price, or a freeze from the owner. The contract refused every one of them.",
+      "steps": [
+        { "js": "window.__setHud('REFUSED', 'Every risky payment was refused by the contract', '#events tbody tr:nth-child(2)');", "wait": 1500 },
+        { "js": "window.scrollBy(0, 260); window.__setHud('REFUSED', 'Strange price? Old price? Frozen? Refused.', '#events tbody tr:nth-child(8)');", "wait": 1500 }
+      ]
+    },
+    {
+      "narration": "The owner can freeze the agent with one transaction. AgentVault. Let your agents spend, safely.",
+      "steps": [
+        { "js": "window.__setHud('AGENTVAULT', 'Let your agents spend, safely', '#events tbody tr:nth-child(9)');", "wait": 2200 }
+      ]
+    }
+  ]
+}

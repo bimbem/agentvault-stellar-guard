@@ -60,6 +60,15 @@ cap 10 XLM / 25 XLM per hour / 5% band / 900 s.
 | Agent tries to pay while frozen | BLOCKED `Frozen` (decoded from diagnostic events) | — |
 | Owner calls `unfreeze` | OK | [`444d4c18…`](https://stellar.expert/explorer/testnet/tx/444d4c18c91da91df811e49fc7150501ea9e9e06d174cf085136d0256ebc3966) |
 
+## Run 5 — new spending window
+The first window (started with the run-1 payments) expired after 3600 s. A new in-policy 1 XLM payment
+opened a fresh window, so the dashboard shows `1 / 25 XLM` instead of the leftover 26 from the oracle
+tests (where the budget had been raised temporarily).
+
+| Case | Result | Tx |
+| :-- | :-- | :-- |
+| 1 XLM, in policy, new hour | ALLOWED | [`decca5d9…`](https://stellar.expert/explorer/testnet/tx/decca5d99911be896489ca0d3e719ec7af624871de8a7143c135dc714b6ac7d4) |
+
 ## Limits of this evidence
 - "Blocked" cases are rejected at **simulation** (enforcing `__check_auth`), so they have no
   transaction hash; they would also be rejected at submission.
